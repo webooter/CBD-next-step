@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookies by Design — Growth Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FFE07A; --blue:#A9DBFF; --green:#B9E8A6; --pink:#FFC2CE;
+    --orange:#FFCB91; --lilac:#D7CBFB; --red:#FFA89B; --ink:#22262B;
+    --green-line:#6FA84E; --orange-line:#E0902F; --blue-line:#3E9AD6; --ink-line:#7C828A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Bricolage Grotesque',sans-serif;color:var(--ink);min-height:100vh;
+    background-color:#EDEFF2;
+    background-image:radial-gradient(circle,#D2D7DE 1.3px,transparent 1.5px);
+    background-size:28px 28px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .bar{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #E2E5E9;
+    padding:11px 22px;box-shadow:0 1px 6px rgba(0,0,0,.05);position:sticky;top:0;z-index:60;flex-wrap:wrap}
+  .bar .nm{font-weight:700;font-size:14px}.bar .nm span{color:#7A8089;font-weight:500}
+  .bar .sp{flex:1}
+  .btn{font-size:12.5px;font-weight:600;color:#42474D;background:#fff;border:1px solid #D7DBE0;
+    border-radius:20px;padding:7px 13px;cursor:pointer;transition:.15s}
+  .btn:hover{background:#F2F4F6}
+  .leg{display:flex;gap:12px;align-items:center;font-size:12px;color:#5A6068;flex-wrap:wrap}
+  .leg span{display:flex;align-items:center;gap:5px}
+  .ow{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;border-radius:20px;padding:2px 8px}
+  .ow.m{background:#5C6BC0}.ow.t{background:#26A69A}.ow.d{background:#AB6CC4}
+
+  .head{max-width:1480px;margin:0 auto;padding:18px 24px 2px}
+  .head h1{font-size:clamp(22px,3.4vw,36px);font-weight:800;letter-spacing:-.02em}
+  .head .scr{font-family:'Caveat',cursive;font-size:21px;color:#C0392B;transform:rotate(-2deg);display:inline-block;margin-left:6px}
+  .head .hint{font-family:'Caveat',cursive;font-size:17px;color:#1F6FB2;margin-top:2px}
+
+  .scaler{max-width:1480px;margin:0 auto;padding:6px 24px 50px;overflow:hidden}
+  .map{position:relative;width:1840px;height:1180px;transform-origin:top left}
+  svg.links{position:absolute;inset:0;width:1840px;height:1180px;pointer-events:none;z-index:1}
+
+  .node{position:absolute;z-index:2;border-radius:11px;padding:11px 13px;
+    box-shadow:0 7px 16px rgba(30,30,40,.14);line-height:1.2;transition:opacity .35s ease,transform .35s ease}
+  .node .t{font-weight:700;font-size:14.5px}
+  .node .s{font-size:12px;font-weight:500;color:rgba(0,0,0,.62);margin-top:3px}
+  .node .warn{display:block;font-size:11.5px;font-weight:700;color:#A33124;margin-top:4px}
+  .node .pill{display:inline-block;font-size:10.5px;font-weight:700;background:rgba(192,57,43,.14);
+    color:#A33124;border-radius:20px;padding:2px 8px;margin-top:6px}
+  .node .num{display:inline-flex;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.18);
+    color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
+  .node .owner{margin-top:7px}
+  .root{background:var(--ink);color:#fff}
+  .root .t{font-size:16px}
+  .green{background:var(--green)}.orange{background:var(--orange)}.blue{background:var(--blue)}
+  .lilac{background:var(--lilac)}.yellow{background:var(--yellow)}
+  .source{cursor:pointer;border:2px solid transparent}
+  .source:hover{transform:translateY(-2px)}
+  .source .toggle{position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid currentColor;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--ink);z-index:3}
+  .way{opacity:1}
+  .way.hidden{opacity:0;pointer-events:none;transform:translateX(-12px)}
+  .sales{background:var(--yellow);text-align:center}
+  .sales .t{font-size:18px}
+
+  @media print{
+    body{background:#fff;background-image:none;overflow:visible}
+    .bar,.head .hint{display:none}.scaler{overflow:visible}
+    .node{box-shadow:none}
+    .node,.ow{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .way.hidden{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bar">
+    <span class="nm">Cookies by Design <span>/ Growth Map</span></span>
+    <span class="sp"></span>
+    <div class="leg">
+      <span><i class="ow m">Mudasir</i> Klaviyo</span>
+      <span><i class="ow t">Tina</i> Shopify list</span>
+      <span><i class="ow d">Dave</i> offer / NDA sign-off</span>
+    </div>
+    <button class="btn" id="expandAll">Expand all</button>
+    <button class="btn" id="collapseAll">Collapse all</button>
+  </div>
+
+  <div class="head">
+    <h1>Where our growth comes from <span class="scr">&#10022; follow the branches</span></h1>
+    <p class="hint">Click any card with a +/&minus; to open or close its branch.</p>
+  </div>
+
+  <div class="scaler" id="scaler">
+    <div class="map" id="map">
+      <svg class="links" id="links" viewBox="0 0 1840 1180" preserveAspectRatio="none"></svg>
+
+      <!-- ROOT (toggle: shows/hides both sources) -->
+      <div class="node root source" id="root" data-src="root" style="left:16px;top:548px;width:178px;color:#FFFFFF">
+        <div class="t">Grow sales</div>
+        <div class="s" style="color:#C9CDD3">with real content</div>
+        <div class="toggle" id="tg-root" style="color:#22262B">&minus;</div>
+      </div>
+
+      <!-- SOURCE 1: CUSTOMERS -->
+      <div class="node green source" id="cust" data-src="cust" style="left:250px;top:150px;width:188px;color:var(--green-line)">
+        <div class="t" style="color:#22262B">&#9312; Our customers</div>
+        <div class="s">source &middot; cheapest + most authentic</div>
+        <div class="toggle" id="tg-cust">&minus;</div>
+      </div>
+      <div class="node green way" data-grp="cust" style="left:506px;top:16px;width:248px">
+        <div class="t"><span class="num">1</span>Get Klaviyo access</div>
+        <div class="s">launch the UGC campaign together</div>
+        <div class="owner"><i class="ow m">Mudasir owns Klaviyo</i></div>
+      </div>
+      <div class="node green way" data-grp="cust" style="left:506px;top:120px;width:248px">
+        <div class="t"><span class="num">2</span>Pull the customer email list</div>
+        <div class="s">export from Shopify &rarr; hand to Mudasir</div>
+        <div class="owner"><i class="ow t">Tina exports</i></div>
+      </div>
+      <div class="node green way" data-grp="cust" style="left:506px;top:224px;width:248px">
+        <div class="t"><span class="num">3</span>Build &amp; send the campaign</div>
+        <div class="s">asking buyers for a 30-sec video</div>
+        <div class="owner"><i class="ow m">Mudasir builds</i></div>
+      </div>
+      <div class="node green way" data-grp="cust" style="left:506px;top:328px;width:248px">
+        <div class="t"><span class="num">4</span>Make it standard</div>
+        <div class="s">UGC follow-up in every post-purchase email</div>
+      </div>
+      <div class="node green way" data-grp="cust" style="left:506px;top:432px;width:248px">
+        <div class="t"><span class="num">5</span>NDA / usage rights</div>
+        <div class="s">drafted so we can legally use the content</div>
+        <div class="owner"><i class="ow d">Dave confirms</i></div>
+      </div>
+      <div class="node green way" data-grp="cust" style="left:506px;top:536px;width:248px">
+        <div class="t"><span class="num">6</span>Give the incentive</div>
+        <div class="s">a discount or an offer in return</div>
+        <div class="owner"><i class="ow d">Dave confirms</i></div>
+      </div>
+
+      <!-- SOURCE 2: CREATORS -->
+      <div class="node orange source" id="crea" data-src="crea" style="left:250px;top:858px;width:188px;color:var(--orange-line)">
+        <div class="t" style="color:#22262B">&#9313; Impact creators</div>
+        <div class="s">source &middot; polish + reach</div>
+        <div class="toggle" id="tg-crea">&minus;</div>
+      </div>
+      <div class="node orange way" data-grp="crea" style="left:506px;top:716px;width:248px">
+        <div class="t">What we give</div>
+        <div class="s">free product &nbsp;or&nbsp; fixed fee (can combine)</div>
+        <div class="owner"><i class="ow d">Dave confirms</i></div>
+      </div>
+      <div class="node orange way" data-grp="crea" style="left:506px;top:820px;width:248px">
+        <div class="t">They add their affiliate link</div>
+        <div class="s">already affiliates &middot; 15% per order on website sales</div>
+      </div>
+      <div class="node orange way" data-grp="crea" style="left:506px;top:924px;width:248px">
+        <div class="t">What we get back</div>
+        <div class="s">an image post &nbsp;or&nbsp; a UGC video</div>
+      </div>
+      <div class="node orange way" data-grp="crea" style="left:506px;top:1028px;width:248px">
+        <div class="t">The trade-off</div>
+        <div class="s">low pay &rarr; likely no video; negotiate sample + fee for one</div>
+        <span class="pill">depends on the creator</span>
+      </div>
+
+      <!-- UGC LIBRARY (toggle) -->
+      <div class="node blue source" id="ugc" data-src="ugc" style="left:812px;top:556px;width:156px;color:var(--blue-line)">
+        <div class="t" style="color:#22262B">UGC library</div>
+        <div class="s">where it all collects</div>
+        <div class="toggle" id="tg-ugc">&minus;</div>
+      </div>
+      <div class="node blue way" data-grp="ugc" style="left:1004px;top:470px;width:180px">
+        <div class="t">Edit to vertical + hook</div>
+        <div class="s">cut to TikTok-native pacing</div>
+      </div>
+      <div class="node blue way" data-grp="ugc" style="left:1004px;top:556px;width:180px">
+        <div class="t">Add captions / text</div>
+        <div class="s">on-screen, sound-off ready</div>
+      </div>
+      <div class="node blue way" data-grp="ugc" style="left:1004px;top:642px;width:180px">
+        <div class="t">Store with rights attached</div>
+        <div class="s">NDA on file = safe to reuse</div>
+      </div>
+
+      <!-- CHANNELS (toggle) -->
+      <div class="node lilac source" id="chan" data-src="chan" style="left:1244px;top:556px;width:170px;color:#8A6BB0">
+        <div class="t">Channels</div>
+        <div class="s">where we publish</div>
+        <div class="toggle" id="tg-chan">&minus;</div>
+      </div>
+      <div class="node blue way" data-grp="chan" style="left:1436px;top:392px;width:250px">
+        <div class="t">TikTok &mdash; account + Shop</div>
+        <div class="s">post often &middot; Shop affiliate = 10%</div>
+        <span class="warn">&#9888; verify self-ship fresh</span>
+      </div>
+      <div class="node blue way" data-grp="chan" style="left:1436px;top:524px;width:250px">
+        <div class="t">Website</div>
+        <div class="s">Impact creators' 15% tracks here</div>
+      </div>
+      <div class="node blue way" data-grp="chan" style="left:1436px;top:632px;width:250px">
+        <div class="t">Etsy &mdash; manual pilot</div>
+        <div class="s">list by hand &middot; watch overselling</div>
+      </div>
+
+      <!-- SALES -->
+      <div class="node sales" id="sales" style="left:1716px;top:560px;width:108px">
+        <div class="t">&rarr; Sales</div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  var svg=document.getElementById('links');
+  var state={root:true,cust:true,crea:true,ugc:true,chan:true};
+  function N(id){return document.getElementById(id);}
+  function rc(el){return {x:el.offsetLeft+el.offsetWidth, y:el.offsetTop+el.offsetHeight/2};}
+  function lc(el){return {x:el.offsetLeft, y:el.offsetTop+el.offsetHeight/2};}
+  function path(a,b){var dx=Math.max(36,(b.x-a.x)*0.5);return 'M'+a.x+','+a.y+' C'+(a.x+dx)+','+a.y+' '+(b.x-dx)+','+b.y+' '+b.x+','+b.y;}
+  function ways(grp){return [].slice.call(document.querySelectorAll('.way[data-grp="'+grp+'"]'));}
+
+  function buildEdges(){
+    var e=[];
+    if(state.root){ e.push([rc(N('root')),lc(N('cust')),'var(--green-line)']); e.push([rc(N('root')),lc(N('crea')),'var(--orange-line)']); }
+    if(state.root&&state.cust){ ways('cust').forEach(function(w){e.push([rc(N('cust')),lc(w),'var(--green-line)']);}); }
+    if(state.root&&state.crea){ ways('crea').forEach(function(w){e.push([rc(N('crea')),lc(w),'var(--orange-line)']);}); }
+    if(state.root){ e.push([rc(N('cust')),lc(N('ugc')),'var(--green-line)']); e.push([rc(N('crea')),lc(N('ugc')),'var(--orange-line)']); }
+    else { e.push([rc(N('root')),lc(N('ugc')),'var(--ink-line)']); }
+    if(state.ugc){ ways('ugc').forEach(function(w){e.push([rc(N('ugc')),lc(w),'var(--blue-line)']);}); }
+    e.push([rc(N('ugc')),lc(N('chan')),'var(--ink-line)']);
+    if(state.chan){
+      ways('chan').forEach(function(w){ e.push([rc(N('chan')),lc(w),'var(--blue-line)']); e.push([rc(w),lc(N('sales')),'var(--ink-line)']); });
+    } else {
+      e.push([rc(N('chan')),lc(N('sales')),'var(--ink-line)']);
+    }
+    return e;
+  }
+  function draw(){
+    svg.innerHTML='';
+    buildEdges().forEach(function(ed){
+      var a=ed[0],b=ed[1],c=ed[2];
+      var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d',path(a,b));
+      p.setAttribute('fill','none');p.setAttribute('stroke',c);
+      p.setAttribute('stroke-width','2.6');p.setAttribute('stroke-linecap','round');
+      p.setAttribute('opacity','.78');svg.appendChild(p);
+    });
+  }
+  function setHidden(el,h){el.classList.toggle('hidden',h);}
+  function applyState(){
+    setHidden(N('cust'), !state.root);
+    setHidden(N('crea'), !state.root);
+    ways('cust').forEach(function(w){setHidden(w, !(state.root&&state.cust));});
+    ways('crea').forEach(function(w){setHidden(w, !(state.root&&state.crea));});
+    ways('ugc').forEach(function(w){setHidden(w, !state.ugc);});
+    ways('chan').forEach(function(w){setHidden(w, !state.chan);});
+    ['root','cust','crea','ugc','chan'].forEach(function(k){
+      var tg=N('tg-'+k); if(tg) tg.textContent = state[k] ? '\u2212' : '+';
+    });
+    draw();
+  }
+  function toggle(k){ state[k]=!state[k]; applyState(); }
+  ['root','cust','crea','ugc','chan'].forEach(function(k){
+    N(k).addEventListener('click',function(e){ toggle(k); });
+  });
+  document.getElementById('expandAll').onclick=function(){Object.keys(state).forEach(function(k){state[k]=true;});applyState();};
+  document.getElementById('collapseAll').onclick=function(){Object.keys(state).forEach(function(k){state[k]=false;});applyState();};
+
+  function fit(){
+    var scaler=document.getElementById('scaler');
+    var scale=Math.min(1,scaler.clientWidth/1840);
+    document.getElementById('map').style.transform='scale('+scale+')';
+    scaler.style.height=(1180*scale+6)+'px';
+  }
+  window.addEventListener('resize',function(){fit();draw();});
+  requestAnimationFrame(function(){applyState();fit();draw();setTimeout(function(){fit();draw();},60);});
+</script>
+</body>
+</html>
